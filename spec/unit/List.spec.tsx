@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { List } from "src/components/List";
+import taskListReducer, { addTask } from "src/store/taskSlice";
 
 it("отображение списка задач", () => {
   const onDelete = jest.fn();
@@ -27,7 +28,7 @@ it("отображение списка задач", () => {
     <List items={items} onDelete={onDelete} onToggle={onToggle} />
   );
   const firstRender = asFragment();
-  
+
   items.pop();
 
   rerender(<List items={items} onDelete={onDelete} onToggle={onToggle} />);
@@ -37,5 +38,16 @@ it("отображение списка задач", () => {
 });
 
 it("Список содержит не больше 10 невыполненных задач", () => {
+  let state = taskListReducer(undefined, { type: "@@INIT" });
 
+  for (let i = 0; i < 10; i += 1) {
+    state = taskListReducer(state, addTask(`задача ${i + 1}`));
+  }
+
+  expect(state.list.filter((task) => !task.done)).toHaveLength(10);
+
+  state = taskListReducer(state, addTask("лишняя задача"));
+
+  expect(state.list.filter((task) => !task.done)).toHaveLength(10);
+  expect(state.list).toHaveLength(10);
 });

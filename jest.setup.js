@@ -37,3 +37,10 @@ Object.defineProperty(window, 'localStorage', {
     value: lSMock,
     writable: true,
 })
+
+import { store } from 'src/store/configureStore';
+import { resetState } from 'src/store/taskSlice';
+
+afterEach(() => {
+    store.dispatch(resetState());
+});

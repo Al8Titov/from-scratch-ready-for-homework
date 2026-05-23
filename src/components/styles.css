@@ -53,6 +53,7 @@
     z-index: 1000;
     background-color: rgba(0,0,0, .2);
     backdrop-filter: blur(2px);
+    pointer-events: none;
 }
 
 .notifier-wrapper {
@@ -70,6 +71,7 @@
     border-radius: 4px;
 
     z-index: 1001;
+    pointer-events: auto;
 }
 
 .button {

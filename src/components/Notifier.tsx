@@ -17,7 +17,7 @@ export const Notifier = ({ task, open, onClose }: Props) => {
         }
 
         return () => clearTimeout(timerId);
-    }, [open]);
+    }, [open, task, onClose]);
 
     if (!open) {
         return null;
